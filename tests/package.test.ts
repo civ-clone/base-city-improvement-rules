@@ -24,7 +24,7 @@ describe('package', (): void => {
       process.execPath,
       [
         '-e',
-        "const {instance}=require('@civ-clone/core-rule/RuleRegistry');['build','buildPriority','city','created','has','maintenance','obsolete','threat'].forEach((m)=>require('./lib/'+m+'.js'));process.stdout.write(String(instance.entries().length))",
+        "const {instance}=require('@civ-clone/core-rule/RuleRegistry');['build','buildPriority','capitalChanged','city','created','has','maintenance','obsolete','threat'].forEach((m)=>require('./lib/'+m+'.js'));process.stdout.write(String(instance.entries().length))",
       ],
       { cwd: process.cwd() }
     ).toString();
