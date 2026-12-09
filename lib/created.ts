@@ -6,6 +6,7 @@ import {
   Engine,
   instance as engineInstance,
 } from '@civ-clone/core-engine/Engine';
+import { replaceCapital } from './capitalChanged';
 import City from '@civ-clone/core-city/City';
 import CityImprovement from '@civ-clone/core-city-improvement/CityImprovement';
 import Created from '@civ-clone/core-city-improvement/Rules/Created';
@@ -31,7 +32,7 @@ const withId = (idPrefix: string | undefined, name: string): string[] =>
 
 /**
  * What happens when an improvement is built, in order: it's registered; a new `Capital` destroys its player's other
- * ones (the capital moves); and the engine is told (`city-improvement:created`).
+ * ones (the capital moves, and the engine is told `palace:changed`); and the engine is told (`city-improvement:created`).
  */
 export const createdRules = (
   {
@@ -52,17 +53,25 @@ export const createdRules = (
       (cityImprovement: CityImprovement): boolean =>
         cityImprovement instanceof Capital
     ),
-    new Effect((capital: CityImprovement, city: City): void =>
-      cityImprovementRegistry
-        .filter(
-          (cityImprovement: CityImprovement): boolean =>
-            cityImprovement instanceof Capital &&
-            cityImprovement !== capital &&
-            !cityImprovement.destroyed() &&
-            cityImprovement.city().player() === city.player()
-        )
-        .forEach((oldCapital: CityImprovement): void => oldCapital.destroy())
-    )
+    new Effect((capital: CityImprovement, city: City): void => {
+      const oldCapitals = cityImprovementRegistry.filter(
+        (cityImprovement: CityImprovement): boolean =>
+          cityImprovement instanceof Capital &&
+          cityImprovement !== capital &&
+          !cityImprovement.destroyed() &&
+          cityImprovement.city().player() === city.player()
+      );
+
+      oldCapitals.forEach(replaceCapital);
+
+      // Once, from the old capital (or none) to the new (`capitalChanged`).
+      engine.emit(
+        'palace:changed',
+        city.player(),
+        oldCapitals[0]?.city() ?? null,
+        city
+      );
+    })
   ),
   new Created(
     ...(withId(idPrefix, 'emit') as []),

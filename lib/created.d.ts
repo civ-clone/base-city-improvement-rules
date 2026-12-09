@@ -14,7 +14,7 @@ export interface CreatedOptions {
 }
 /**
  * What happens when an improvement is built, in order: it's registered; a new `Capital` destroys its player's other
- * ones (the capital moves); and the engine is told (`city-improvement:created`).
+ * ones (the capital moves, and the engine is told `palace:changed`); and the engine is told (`city-improvement:created`).
  */
 export declare const createdRules: (
   { cityImprovementRegistry, engine }: CreatedDependencies,
