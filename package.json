@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/base-city-improvement-rules",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "City improvement mechanics for a ruleset to wrap with its own ids, numbers and improvements: build rules from requirement entries, built once a city, the capital, registering and announcing a new improvement, destruction with the city, upkeep, obsolescence and a computer player's build priorities.",
   "repository": "git@github.com:civ-clone/base-city-improvement-rules.git",
   "keywords": [
